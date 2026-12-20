@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
  */
 export interface AccessPolicyEntryArgs {
     /**
-     *  Application ID of the client making request on behalf of a principal
+     * Application ID of the client making request on behalf of a principal
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
@@ -190,6 +190,10 @@ export interface MHSMNetworkRuleSetArgs {
      */
     ipRules?: pulumi.Input<pulumi.Input<MHSMIPRuleArgs>[] | undefined>;
     /**
+     * The list of service tags.
+     */
+    serviceTags?: pulumi.Input<pulumi.Input<MHSMServiceTagRuleArgs>[] | undefined>;
+    /**
      * The list of virtual network rules.
      */
     virtualNetworkRules?: pulumi.Input<pulumi.Input<MHSMVirtualNetworkRuleArgs>[] | undefined>;
@@ -211,6 +215,16 @@ export interface MHSMPrivateLinkServiceConnectionStateArgs {
      * Indicates whether the connection has been approved, rejected or removed by the key vault owner.
      */
     status?: pulumi.Input<string | enums.PrivateEndpointServiceConnectionStatus | undefined>;
+}
+
+/**
+ * A rule governing the accessibility of a managed hsm pool from a specific service tags.
+ */
+export interface MHSMServiceTagRuleArgs {
+    /**
+     * Name of the service tag.
+     */
+    tag: pulumi.Input<string>;
 }
 
 /**
@@ -503,7 +517,6 @@ export interface VaultPropertiesArgs {
 export function vaultPropertiesArgsProvideDefaults(val: VaultPropertiesArgs): VaultPropertiesArgs {
     return {
         ...val,
-        enableRbacAuthorization: (val.enableRbacAuthorization) ?? false,
         enableSoftDelete: (val.enableSoftDelete) ?? true,
         enabledForDeployment: (val.enabledForDeployment) ?? false,
         enabledForDiskEncryption: (val.enabledForDiskEncryption) ?? false,
