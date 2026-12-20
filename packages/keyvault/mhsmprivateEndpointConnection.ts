@@ -4,9 +4,9 @@ import * as types from "./types";
 /**
  * Private endpoint connection resource.
  *
- * Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+ * Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
  *
- * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
     /**
@@ -44,15 +44,15 @@ export class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly etag: pulumi.Output<string | undefined>;
     /**
-     * Managed service identity (system assigned and/or user assigned identities)
+     * Managed service identity
      */
     declare public readonly identity: pulumi.Output<types.outputs.ManagedServiceIdentityResponse | undefined>;
     /**
-     * The supported Azure location where the managed HSM Pool should be created.
+     * The geo-location where the resource lives
      */
     declare public readonly location: pulumi.Output<string | undefined>;
     /**
-     * The name of the managed HSM Pool.
+     * The name of the resource
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -72,15 +72,15 @@ export class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
      */
     declare public readonly sku: pulumi.Output<types.outputs.ManagedHsmSkuResponse | undefined>;
     /**
-     * Metadata pertaining to creation and last modification of the key vault resource.
+     * Azure Resource Manager metadata containing createdBy and modifiedBy information.
      */
     declare public /*out*/ readonly systemData: pulumi.Output<types.outputs.SystemDataResponse>;
     /**
-     * Resource tags
+     * Resource tags.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The resource type of the managed HSM Pool.
+     * The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
 
@@ -141,15 +141,15 @@ export class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
  */
 export interface MHSMPrivateEndpointConnectionArgs {
     /**
-     * Managed service identity (system assigned and/or user assigned identities)
+     * Managed service identity
      */
     identity?: pulumi.Input<types.inputs.ManagedServiceIdentityArgs | undefined>;
     /**
-     * The supported Azure location where the managed HSM Pool should be created.
+     * The geo-location where the resource lives
      */
     location?: pulumi.Input<string | undefined>;
     /**
-     * Name of the managed HSM Pool
+     * The name of the managed HSM Pool.
      */
     name: pulumi.Input<string>;
     /**
@@ -161,7 +161,7 @@ export interface MHSMPrivateEndpointConnectionArgs {
      */
     privateLinkServiceConnectionState?: pulumi.Input<types.inputs.MHSMPrivateLinkServiceConnectionStateArgs | undefined>;
     /**
-     * Name of the resource group that contains the managed HSM pool.
+     * The name of the resource group. The name is case insensitive.
      */
     resourceGroupName: pulumi.Input<string>;
     /**
@@ -169,7 +169,7 @@ export interface MHSMPrivateEndpointConnectionArgs {
      */
     sku?: pulumi.Input<types.inputs.ManagedHsmSkuArgs | undefined>;
     /**
-     * Resource tags
+     * Resource tags.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

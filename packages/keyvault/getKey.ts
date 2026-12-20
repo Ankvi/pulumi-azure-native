@@ -4,9 +4,9 @@ import * as types from "./types";
 /**
  * Gets the current version of the specified key from the specified key vault.
  *
- * Uses Azure REST API version 2024-11-01.
+ * Uses Azure REST API version 2026-02-01.
  *
- * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getKey(args: GetKeyArgs, opts?: pulumi.InvokeOptions): Promise<GetKeyResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -23,7 +23,7 @@ export interface GetKeyArgs {
      */
     keyName: string;
     /**
-     * The name of the resource group which contains the specified key vault.
+     * The name of the resource group. The name is case insensitive.
      */
     resourceGroupName: string;
     /**
@@ -49,7 +49,7 @@ export interface GetKeyResult {
      */
     readonly curveName?: string;
     /**
-     * Fully qualified identifier of the key vault resource.
+     * Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
      */
     readonly id: string;
     readonly keyOps?: string[];
@@ -70,11 +70,11 @@ export interface GetKeyResult {
      */
     readonly kty?: string;
     /**
-     * Azure location of the key vault resource.
+     * The supported Azure location where the managed HSM Pool should be created.
      */
     readonly location: string;
     /**
-     * Name of the key vault resource.
+     * The name of the resource
      */
     readonly name: string;
     /**
@@ -86,20 +86,24 @@ export interface GetKeyResult {
      */
     readonly rotationPolicy?: types.outputs.RotationPolicyResponse;
     /**
-     * Tags assigned to the key vault resource.
+     * Azure Resource Manager metadata containing createdBy and modifiedBy information.
+     */
+    readonly systemData: types.outputs.SystemDataResponse;
+    /**
+     * Resource tags
      */
     readonly tags: {[key: string]: string};
     /**
-     * Resource type of the key vault resource.
+     * The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
      */
     readonly type: string;
 }
 /**
  * Gets the current version of the specified key from the specified key vault.
  *
- * Uses Azure REST API version 2024-11-01.
+ * Uses Azure REST API version 2026-02-01.
  *
- * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getKeyOutput(args: GetKeyOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetKeyResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -116,7 +120,7 @@ export interface GetKeyOutputArgs {
      */
     keyName: pulumi.Input<string>;
     /**
-     * The name of the resource group which contains the specified key vault.
+     * The name of the resource group. The name is case insensitive.
      */
     resourceGroupName: pulumi.Input<string>;
     /**
